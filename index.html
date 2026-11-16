@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#D7EEF7">
+<title>2026 紐西蘭南島跨年自駕</title>
+<meta name="description" content="紐西蘭南島跨年自駕手冊：行程、航班、住宿、費用與待辦。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#d7eef7;--sky-deep:#5bb8e8;--meadow:#7cc06b;--meadow-soft:#e3f1dc;--pine:#245c3b;--pine-soft:#cfe2d0;
+  --fire:#ff7a3d;--sun:#ffd23f;--sun-soft:#fff3c2;--night:#1e2a4a;--paper:#fff;--page:#f3f8f1;
+  --ink:#2b2b2b;--ink-soft:#5c655b;--line:#d9e6d3;--lake:#3fb4c9;--lake-soft:#d6f1f5;--rose:#ff8fab;--rose-soft:#ffe0e9;
+  --lav:#a98bff;--lav-soft:#e8e0ff;--peach-soft:#ffe1d2;
+  --r-lg:24px;--r-md:14px;--r-sm:8px;--gutter:16px;--max:1000px;
+  --fs-s:.875rem;--fs-body:1.0625rem;--fs-lead:1.25rem;--fs-title:1.5rem;--fs-head:clamp(1.6rem,1.3rem + 1.5vw,2.3rem);
+  --font:"Huninn","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--font);font-size:var(--fs-body);line-height:1.7;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3{margin:0;font-weight:400;line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
+h3{font-size:var(--fs-lead);margin:0 0 .4rem}
+p{margin:0 0 .6em;text-wrap:pretty}
+ul,ol{margin:0;padding:0;list-style:none}
+a{color:var(--pine);text-decoration-color:var(--meadow);text-decoration-thickness:2px;text-underline-offset:3px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--night);outline-offset:3px;border-radius:var(--r-sm)}
+small,.quiet{color:var(--ink-soft);font-size:var(--fs-s)}
+
+/* tab bar */
+.tabbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--page) 85%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabbar ul{display:flex;gap:.4rem;max-width:var(--max);margin:0 auto;padding:.55rem var(--gutter);overflow-x:auto;scrollbar-width:none}
+.tabbar ul::-webkit-scrollbar{display:none}
+.tab{display:inline-flex;align-items:center;gap:.35em;white-space:nowrap;padding:.3em .85em;border-radius:999px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);text-decoration:none;font-size:var(--fs-s);box-shadow:2px 2px 0 var(--ink);transition:transform .14s ease-out}
+.tab:active{transform:scale(.95)}
+.tab[aria-current="page"]{background:var(--sun-soft);box-shadow:2px 2px 0 var(--fire)}
+.tab .em{font-size:1.1em}
+@media(max-width:480px){.tabbar ul{gap:.3rem;padding-inline:10px}.tab{padding:.25em .6em;gap:.2em}.tab .em{display:none}}
+
+/* views */
+.view{display:none}
+.view.is-active{display:block;animation:fade .25s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.view.is-active{animation:none}}
+
+.hero{background:linear-gradient(180deg,#c9e7f5 0%,var(--sky) 55%,var(--page) 100%);padding:1.6rem var(--gutter) 0}
+.hero-inner{max-width:var(--max);margin:0 auto}
+.kicker{color:var(--pine);font-size:var(--fs-s);margin:0 0 .3rem}
+.hero h1{font-size:clamp(2rem,1.4rem + 3vw,3.2rem);color:var(--night)}
+.hero .meta{margin:.6rem 0 .8rem;color:var(--ink-soft);font-size:var(--fs-s)}
+.scene{display:block;width:100%;height:auto;margin-top:.8rem;border-radius:var(--r-lg) var(--r-lg) 0 0}
+
+.section{max-width:var(--max);margin:0 auto;padding:2.4rem var(--gutter) .5rem}
+.section-head{margin-bottom:1.1rem}
+.section-head h2{display:inline-block;position:relative;font-size:var(--fs-head);z-index:0}
+.section-head h2::after{content:"";position:absolute;left:0;right:0;bottom:.08em;height:.45em;background:var(--meadow-soft);z-index:-1;border-radius:999px;transform:rotate(-1deg)}
+.section-head.warn h2::after{background:var(--peach-soft)}
+.section-head p{color:var(--ink-soft);margin:.5rem 0 0;max-width:42em}
+
+.sticker{display:inline-block;background:var(--sun);color:var(--ink);font-size:var(--fs-s);line-height:1.4;padding:.1em .65em;border-radius:6px;transform:rotate(-2deg);box-shadow:1px 2px 0 rgba(0,0,0,.12);margin-right:.4em;white-space:nowrap;vertical-align:middle}
+.sticker.red{background:var(--fire);color:#fff}
+.sticker.blue{background:var(--lake-soft)}
+.sticker.green{background:var(--meadow-soft);color:var(--pine)}
+.chip{display:inline-flex;align-items:center;gap:.25em;padding:.02em .65em;border-radius:999px;font-size:var(--fs-s);background:var(--pine-soft);vertical-align:middle;white-space:nowrap}
+.chip.p1{background:var(--rose-soft)} /* 小菜 */
+.chip.p2{background:var(--lake-soft)} /* ㄚ芸 */
+.chip.p3{background:var(--lav-soft)} /* Both */
+
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--c,var(--meadow));padding:1rem 1.1rem;margin-bottom:1rem}
+.grid{display:grid;gap:1rem}
+@media(min-width:720px){.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:repeat(3,1fr)}}
+
+.stat{background:var(--paper);border:3px solid var(--ink);border-radius:18px;padding:.8rem 1rem;box-shadow:4px 4px 0 var(--c,var(--sun))}
+.stat .n{font-size:1.8rem;line-height:1.2;color:var(--night)}
+.stat .l{font-size:var(--fs-s);color:var(--ink-soft)}
+
+/* route strip */
+.route{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin:.2rem 0 0}
+.route span{background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:0 .7em;font-size:var(--fs-s)}
+.route i{font-style:normal;color:var(--fire)}
+
+/* day cards */
+.day-nav{display:flex;gap:.4rem;overflow-x:auto;padding:.2rem 0 .8rem;scrollbar-width:none}
+.day-nav::-webkit-scrollbar{display:none}
+.day-nav a{flex:none;text-decoration:none;color:var(--ink);text-align:center;border:2px solid var(--ink);border-radius:14px;padding:.25rem .6rem;background:var(--paper);font-size:var(--fs-s);line-height:1.3}
+.day-nav a b{display:block;font-weight:400;font-size:1rem}
+.day{scroll-margin-top:4.5rem}
+.day-top{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;margin-bottom:.4rem}
+.day-no{display:inline-grid;place-items:center;min-width:2.6rem;height:2.6rem;padding:0 .4rem;border-radius:50%;border:3px solid var(--ink);background:var(--c,var(--sun));font-size:1rem}
+.day-top h3{margin:0}
+.day-top .date{color:var(--ink-soft);font-size:var(--fs-s)}
+.tl{border-left:3px dashed var(--line);margin:.5rem 0 .4rem .4rem;padding-left:1rem}
+.tl li{position:relative;margin:.35rem 0}
+.tl li::before{content:"";position:absolute;left:-1.45rem;top:.55em;width:.7rem;height:.7rem;border-radius:50%;background:var(--paper);border:2.5px solid var(--c,var(--meadow))}
+.tl .t{display:inline-block;min-width:3.4em;color:var(--pine);font-size:var(--fs-s)}
+.tl .opt{color:var(--ink-soft)}
+.day-foot{display:flex;flex-wrap:wrap;gap:.4rem .8rem;margin-top:.6rem;padding-top:.6rem;border-top:2px dotted var(--line);font-size:var(--fs-s);color:var(--ink-soft)}
+.note{background:var(--peach-soft);border-radius:12px;padding:.5rem .75rem;font-size:var(--fs-s);margin-top:.6rem}
+.note.blue{background:var(--lake-soft)}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;border:3px solid var(--ink);border-radius:18px;background:var(--paper);box-shadow:5px 5px 0 var(--lake)}
+table{border-collapse:collapse;width:100%;font-size:var(--fs-s)}
+th,td{padding:.55rem .7rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--sky);font-weight:400;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* flights */
+.flight{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.5rem;text-align:center}
+.flight .code{font-size:1.6rem;color:var(--night);line-height:1.1}
+.flight .tm{font-size:var(--fs-s);color:var(--ink-soft)}
+.flight .mid{font-size:var(--fs-s);color:var(--ink-soft)}
+.flight .mid::before{content:"✈";display:block;font-size:1.3rem;color:var(--fire)}
+.fl-meta{display:flex;flex-wrap:wrap;gap:.3rem .6rem;justify-content:center;margin-top:.5rem;font-size:var(--fs-s);color:var(--ink-soft)}
+.layover{text-align:center;font-size:var(--fs-s);margin:-.3rem 0 1rem}
+
+/* stays */
+.stay h3{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.stay .price{color:var(--pine)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:.15rem .8rem;font-size:var(--fs-s)}
+.kv dt{color:var(--ink-soft)}
+.kv dd{margin:0}
+
+/* bars */
+.bars{display:grid;gap:.55rem}
+.bar{display:grid;grid-template-columns:2.6em 1fr 6.2em;align-items:center;gap:.6rem;font-size:var(--fs-s)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.bar .track{height:14px;background:var(--line);border-radius:999px;overflow:hidden}
+.bar .fill{height:100%;border-radius:999px;background:var(--c,var(--meadow))}
+
+/* issues & todo */
+.issue{border-left:6px solid var(--c,var(--fire));background:var(--paper);border-radius:0 16px 16px 0;padding:.8rem 1rem;margin-bottom:.8rem;box-shadow:0 1px 0 var(--line)}
+.issue h3{font-size:1.08rem;margin:0 0 .3rem}
+.issue p{margin:0 0 .3em;font-size:.98rem}
+.issue .fix{color:var(--pine)}
+.issue .fix::before{content:"👉 "}
+.lvl{font-size:.75rem;padding:.05em .55em;border-radius:6px;margin-right:.3rem;vertical-align:.1em;color:#fff;background:var(--fire)}
+.lvl.mid{background:#e9a300}
+.lvl.low{background:var(--lake)}
+.todo li{display:flex;gap:.6rem;align-items:flex-start;padding:.55rem 0;border-bottom:1px dashed var(--line)}
+.todo li:last-child{border-bottom:0}
+.todo input{appearance:none;flex:none;width:1.35rem;height:1.35rem;margin-top:.2rem;border:2.5px solid var(--ink);border-radius:7px;background:var(--paper);display:grid;place-items:center;cursor:pointer}
+.todo input:checked{background:var(--meadow)}
+.todo input:checked::after{content:"✓";color:#fff;font-size:.9rem;line-height:1}
+.todo input:checked + label{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:var(--meadow)}
+.todo label{cursor:pointer}
+.todo .sub{display:block;font-size:var(--fs-s);color:var(--ink-soft);text-decoration:none}
+.progress{height:12px;border-radius:999px;background:var(--line);overflow:hidden;margin:.3rem 0 .8rem}
+.progress div{height:100%;background:var(--meadow);transition:width .3s}
+
+.timeline-pay li{display:grid;grid-template-columns:4.2em 1fr auto;gap:.6rem;padding:.45rem 0;border-bottom:1px dashed var(--line);font-size:.98rem;align-items:baseline}
+.timeline-pay li:last-child{border-bottom:0}
+.timeline-pay .d{color:var(--pine)}
+.timeline-pay li.past{opacity:.5}
+.timeline-pay li.soon .d::after{content:" 快到了";font-size:.7rem;background:var(--fire);color:#fff;border-radius:5px;padding:0 .35em;margin-left:.2em}
+
+.btn{display:inline-block;border-radius:999px;padding:.45em 1.1em;text-decoration:none;border:2px solid var(--pine);background:var(--pine);color:#fff;font-size:var(--fs-s);margin:.2rem .3rem .2rem 0}
+.btn.ghost{background:transparent;color:var(--pine)}
+.footer{max-width:var(--max);margin:2.5rem auto 0;padding:1rem var(--gutter) 2rem;color:var(--ink-soft);font-size:var(--fs-s)}
+.countdown{display:inline-block;background:var(--night);color:#fff;border-radius:14px;padding:.35rem .8rem;font-size:var(--fs-s)}
+.countdown b{font-weight:400;font-size:1.3rem;color:var(--sun);margin:0 .15em}
+</style>
+</head>
+<body>
+
+<nav class="tabbar" aria-label="分頁">
+  <ul>
+    <li><a class="tab" href="#home"><span class="em">🏔️</span>總覽</a></li>
+    <li><a class="tab" href="#days"><span class="em">🗺️</span>行程</a></li>
+    <li><a class="tab" href="#go"><span class="em">✈️</span>交通</a></li>
+    <li><a class="tab" href="#stay"><span class="em">🛏️</span>住宿</a></li>
+    <li><a class="tab" href="#money"><span class="em">🪙</span>錢</a></li>
+    <li><a class="tab" href="#todo"><span class="em">✅</span>待辦</a></li>
+  </ul>
+</nav>
+
+<main id="app">
+
+<!-- ========== 總覽 ========== -->
+<div class="view" id="view-home">
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="kicker">紐西蘭南島・自駕跨年</p>
+      <h1>2026 紐西蘭南島跨年</h1>
+      <p class="meta">12/24（四）出發 ・ 1/2（六）回家 ・ 10 天 9 夜 ・ <span class="chip p1">小菜</span> <span class="chip p2">ㄚ芸</span></p>
+      <p><span class="countdown" id="countdown"></span></p>
+      <div class="route" aria-label="路線">
+        <span>台北</span><i>→</i><span>基督城</span><i>→</i><span>特卡波湖</span><i>→</i><span>特威澤爾 ×2</span><i>→</i><span>瓦納卡</span><i>→</i><span>皇后鎮 ×3</span><i>→</i><span>台北</span>
+      </div>
+      <svg class="scene" viewBox="0 0 1000 300" role="img" aria-label="南島湖景插圖：雪山、藍色湖泊、魯冰花與星星">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3f3"/><stop offset="1" stop-color="#e9f6fb"/></linearGradient>
+          <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4cc3d6"/><stop offset="1" stop-color="#2b9fb6"/></linearGradient>
+        </defs>
+        <rect width="1000" height="300" fill="url(#sky)"/>
+        <circle cx="830" cy="70" r="34" fill="#ffd23f"/>
+        <g fill="#fff" opacity=".9"><ellipse cx="180" cy="60" rx="46" ry="14"/><ellipse cx="215" cy="52" rx="30" ry="14"/><ellipse cx="620" cy="45" rx="38" ry="11"/></g>
+        <path d="M0 210 L140 95 L240 170 L380 60 L520 175 L640 90 L760 165 L880 85 L1000 160 V300 H0Z" fill="#a9cfe0"/>
+        <path d="M380 60 L420 93 L400 92 L388 104 L368 90 L345 92Z M140 95 L170 120 L150 118 L135 128 L120 112Z M880 85 L912 112 L893 110 L880 120 L862 108Z M640 90 L668 113 L650 112 L638 120 L624 110Z" fill="#fff"/>
+        <path d="M0 230 Q250 200 500 225 T1000 220 V300 H0Z" fill="#7cc06b"/>
+        <path d="M0 250 Q300 235 520 250 T1000 245 V300 H0Z" fill="url(#lake)"/>
+        <path d="M120 262 h60 M420 270 h90 M700 260 h70" stroke="#e6f8fb" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+        <g>
+          <rect x="70" y="200" width="5" height="45" fill="#245c3b"/><ellipse cx="72" cy="198" rx="5" ry="14" fill="#a98bff"/>
+          <rect x="95" y="210" width="5" height="35" fill="#245c3b"/><ellipse cx="97" cy="207" rx="5" ry="12" fill="#ff8fab"/>
+          <rect x="920" y="198" width="5" height="45" fill="#245c3b"/><ellipse cx="922" cy="196" rx="5" ry="14" fill="#ff8fab"/>
+          <rect x="945" y="208" width="5" height="35" fill="#245c3b"/><ellipse cx="947" cy="205" rx="5" ry="12" fill="#a98bff"/>
+        </g>
+        <g transform="translate(560 196)">
+          <rect x="0" y="10" width="34" height="26" fill="#f6e7c8" stroke="#2b2b2b" stroke-width="2"/>
+          <path d="M-4 12 L17 -6 L38 12Z" fill="#9b6b43" stroke="#2b2b2b" stroke-width="2"/>
+          <rect x="13" y="20" width="8" height="16" fill="#5c655b"/>
+        </g>
+        <g transform="translate(290 220)">
+          <rect x="0" y="0" width="58" height="18" rx="7" fill="#ff7a3d" stroke="#2b2b2b" stroke-width="2"/>
+          <path d="M10 0 L18 -11 H40 L48 0Z" fill="#fff3c2" stroke="#2b2b2b" stroke-width="2"/>
+          <circle cx="14" cy="19" r="6" fill="#2b2b2b"/><circle cx="44" cy="19" r="6" fill="#2b2b2b"/>
+        </g>
+      </svg>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-head warn"><h2>先處理這幾件</h2><p>從試算表比對出來、最可能出事的地方。完整清單在「待辦」。</p></div>
+    <div id="home-top-issues"></div>
+    <a class="btn" href="#todo">看全部待辦與規劃建議</a>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>一眼看完</h2></div>
+    <div class="grid three">
+      <div class="stat" style="--c:var(--sun)"><div class="n">NT$148,568</div><div class="l">每人預估總花費</div></div>
+      <div class="stat" style="--c:var(--lake)"><div class="n">5 段航班</div><div class="l">去程經香港・回程經奧克蘭、香港</div></div>
+      <div class="stat" style="--c:var(--rose)"><div class="n">8 晚 / 6 間</div><div class="l">住宿全部已訂，多數現場付款</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>每天在哪</h2></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Day</th><th>日期</th><th>地點</th><th>重點</th></tr></thead>
+      <tbody id="home-days"></tbody>
+    </table></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>常用連結</h2></div>
+    <a class="btn" href="https://www.google.com/maps/d/u/0/edit?hl=zh-TW&mid=1rKk3W6rdn2I_juT3fwt68H4KFNZMIzo" target="_blank" rel="noopener">🗺️ 我們的 Google 地圖</a>
+    <a class="btn ghost" href="https://docs.google.com/spreadsheets/d/1pXtfmUr45kHTGOXfEvwh0kAnQbxqh8x7DEMgeqOa0NY/edit" target="_blank" rel="noopener">📊 原始試算表</a>
+    <a class="btn ghost" href="https://www.immigration.govt.nz/new-zealand-visas/preparing-a-visa-application/the-nzeta" target="_blank" rel="noopener">🛂 NZeTA 申請</a>
+    <a class="btn ghost" href="https://www.nzta.govt.nz/roads-and-rail/highways-information-portal/" target="_blank" rel="noopener">🚧 路況</a>
+    <a class="btn ghost" href="https://www.metservice.com/" target="_blank" rel="noopener">⛅ MetService 天氣</a>
+  </section>
+</div>
+
+<!-- ========== 行程 ========== -->
+<div class="view" id="view-days">
+  <section class="section">
+    <div class="section-head"><h2>每日行程</h2><p>以試算表「行程簡表」為準。<span class="sticker">⚠️</span>標記的是跟其他分頁對不上、要再確認的地方。</p></div>
+    <nav class="day-nav" id="day-nav" aria-label="跳到某一天"></nav>
+    <div id="day-list"></div>
+  </section>
+</div>
+
+<!-- ========== 交通 ========== -->
+<div class="view" id="view-go">
+  <section class="section">
+    <div class="section-head"><h2>航班</h2><p>訂位代號沒有放在網頁上（公開網址任何人都看得到），請看試算表或航空公司 App。</p></div>
+    <h3>去程 12/24（四）</h3>
+    <div id="fl-out"></div>
+    <h3 style="margin-top:1.4rem">回程 1/2（六）</h3>
+    <div id="fl-back"></div>
+    <div class="note">行李：去程國泰 <b>手提＋個人共 7kg、託運 23kg×1 件</b>；回程紐航／華航 <b>手提 7kg、託運 23kg×2 件</b>。回程額度比較多，伴手禮可以放心買，但記得去程只有 1 件。</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>租車</h2></div>
+    <div class="card" style="--c:var(--fire)">
+      <h3>autoUnion Car Rental <span class="sticker red">日期要確認</span></h3>
+      <dl class="kv">
+        <dt>租期</dt><dd>12/27 – 1/2（7 天）</dd>
+        <dt>取車</dt><dd><a href="https://maps.google.com/?q=264+Russley+Road,+Avonhead,+Christchurch" target="_blank" rel="noopener">264 Russley Road, Avonhead, Christchurch</a></dd>
+        <dt>電話</dt><dd><a href="tel:+6496882299">+64 9 688 2299</a></dd>
+        <dt>費用</dt><dd>NT$18,618（ㄚ芸付，USD 586.03）・12/25 前可免費取消</dd>
+        <dt>油錢</dt><dd>NZD 350–430（約 NT$7,000–8,600），兩人分</dd>
+      </dl>
+      <div class="note">行程表寫 <b>12/26 09:00 取車</b>開往特卡波，但這筆租車是 <b>12/27</b> 開始。12/25 前改日期都免費，請先打給租車公司確認。</div>
+    </div>
+    <div class="card" style="--c:var(--meadow)">
+      <h3>大概開多久（單程、不含停留）</h3>
+      <ul class="tl" style="--c:var(--meadow)">
+        <li><span class="t">D2</span>基督城 → 特卡波湖　約 3 小時</li>
+        <li><span class="t">D3</span>特威澤爾 ↔ 庫克山村　約 45 分鐘</li>
+        <li><span class="t">D5</span>特威澤爾 → 瓦納卡（經 Lindis Pass）約 1.5 小時</li>
+        <li><span class="t">D6</span>瓦納卡 → 皇后鎮（經 Crown Range）約 1 小時</li>
+        <li><span class="t">D9</span>市區 → 皇后鎮機場　約 15 分鐘</li>
+      </ul>
+      <p class="quiet">紐西蘭靠左行駛、山路多單線橋，實際會更久。記得帶國際駕照＋台灣駕照正本。</p>
+    </div>
+  </section>
+</div>
+
+<!-- ========== 住宿 ========== -->
+<div class="view" id="view-stay">
+  <section class="section">
+    <div class="section-head"><h2>住宿</h2><p>金額是兩人合計台幣。付款日＝飯店或平台會扣款的日子。</p></div>
+    <div id="stay-list"></div>
+  </section>
+</div>
+
+<!-- ========== 錢 ========== -->
+<div class="view" id="view-money">
+  <section class="section">
+    <div class="section-head"><h2>花費</h2></div>
+    <div class="grid three">
+      <div class="stat" style="--c:var(--sun)"><div class="n">NT$234,777</div><div class="l">已花（兩人，試算表實際花費）</div></div>
+      <div class="stat" style="--c:var(--lake)"><div class="n">NT$311,790</div><div class="l">預估總花費（兩人）</div></div>
+      <div class="stat" style="--c:var(--rose)"><div class="n">NT$148,568</div><div class="l">每人預估</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>每人預估，按類別</h2></div>
+    <div class="card" style="--c:var(--sun)"><div class="bars" id="cat-bars"></div>
+      <div class="note">餐飲每人 NT$10,500，平均一人一天不到 NZD 60。紐西蘭外食一餐常常 NZD 25–40，這個數字應該會超支，建議先抓兩倍。</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>誰先付了多少</h2><p>依「費用明細」加總，機票已扣掉退票。</p></div>
+    <div class="grid three">
+      <div class="stat" style="--c:var(--rose)"><div class="n">NT$166,947</div><div class="l"><span class="chip p1">小菜</span> 先付</div></div>
+      <div class="stat" style="--c:var(--lake)"><div class="n">NT$47,912</div><div class="l"><span class="chip p2">ㄚ芸</span> 先付</div></div>
+      <div class="stat" style="--c:var(--lav)"><div class="n">NT$19,918</div><div class="l"><span class="chip p3">Both</span> 跳傘（各半）</div></div>
+    </div>
+    <div class="card" style="--c:var(--meadow);margin-top:1rem">
+      <p style="margin:0">目前為止，<span class="chip p2">ㄚ芸</span> 要補給 <span class="chip p1">小菜</span> 約 <b style="font-size:1.4rem;color:var(--pine)">NT$59,518</b></p>
+      <p class="quiet" style="margin:.3rem 0 0">算法：（小菜 166,947 + ㄚ芸 47,912）÷ 2 − 47,912。之後新增的花費還要再算。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>扣款與取消期限</h2><p>依日期排。已過的會變淡。</p></div>
+    <div class="card" style="--c:var(--lake)"><ul class="timeline-pay" id="pay-list"></ul></div>
+  </section>
+</div>
+
+<!-- ========== 待辦 ========== -->
+<div class="view" id="view-todo">
+  <section class="section">
+    <div class="section-head warn"><h2>規劃建議</h2><p>比對試算表各分頁後，發現對不上或可以更順的地方。紅色先處理。</p></div>
+    <div id="issue-list"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>出發前待辦</h2><p>勾選會存在這支手機的瀏覽器裡，兩個人各自的勾選不會同步。</p></div>
+    <div class="card" style="--c:var(--meadow)">
+      <div class="progress" aria-hidden="true"><div id="todo-bar" style="width:0"></div></div>
+      <ul class="todo" id="todo-list"></ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>行李清單</h2></div>
+    <div class="card" style="--c:var(--sun)">
+      <ul class="todo" id="pack-list"></ul>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer class="footer">
+  <p>資料來源：「紐西蘭跨年住宿費用預估」試算表（2026/11/15 整理）。試算表更新後，這頁要手動同步。</p>
+</footer>
+
+<script>
+const DAYS = [
+  {d:"D0", date:"12/24", wk:"四", city:"台北 → 香港", c:"var(--sky-deep)", title:"出發！",
+   items:[["10:45","桃園 T1 起飛（CX489）"],["13:00","抵達香港 T1，轉機等 7 小時 40 分"],["20:40","香港起飛（CX119），夜機飛紐西蘭"]],
+   meals:"午 飛機餐・晚 機場", stay:"飛機上"},
+  {d:"D1", date:"12/25", wk:"五", city:"基督城", c:"var(--rose)", title:"抵達南島・聖誕節",
+   items:[["12:50","抵達基督城 CHC"],["13:50","入境、領行李、過海關（約 1 小時）"],["15:00","國際南極中心 International Antarctic Centre（機場對面）"]],
+   meals:"早 飛機餐・午 ？・晚 ？", stay:"Novotel Christchurch Airport",
+   warn:"12/25 是聖誕節，紐西蘭大部分商店、超市、餐廳都休息。南極中心有訂票平台標示聖誕節休館，門票也還沒買。午晚餐要先想好（飯店餐廳或機場）。"},
+  {d:"D2", date:"12/26", wk:"六", city:"特卡波湖", c:"var(--lake)", title:"蒂卡普湖與星空",
+   items:[["09:00","取車"],["途中","Fairlie Bakehouse（人氣派店）"],["抵達","好牧羊人教堂"],["22:45","星空觀測（自行前往）"],["","溫泉"]],
+   stay:"Jo's Place（Lake Tekapo）",
+   warn:"①租車訂的是 12/27 開始，這天取不到車。②費用表的 D2 住宿是「Peppers Bluewater Resort」，行程表寫「Jo's Place」，請確認是哪間。③費用表的觀星標成「D3觀星」，但特卡波只住 12/26 這晚。"},
+  {d:"D3", date:"12/27", wk:"日", city:"庫克山 → 特威澤爾", c:"var(--meadow)", title:"庫克山國家公園",
+   items:[["12:45","冰川健行＋直升機（KKday）"],["","Hooker Valley Track（來回約 3 小時）"]],
+   stay:"The Lakes Motel（特威澤爾）",
+   note:"Motel 入住時間 14:00–19:00，健行完要在 19:00 前回到特威澤爾。",
+   warn:"D6 也寫了「13:00 庫克冰川爬完」，冰川行程到底是哪天要對一下 KKday 憑證。"},
+  {d:"D4", date:"12/28", wk:"一", city:"特威澤爾", c:"var(--meadow)", title:"普卡基湖一帶",
+   items:[["","Lake Pukaki（普卡基湖）"],["","Lindis Pass"],["晚上","Wanaka Tree"]],
+   stay:"Guesthouse B（特威澤爾）",
+   warn:"這天住特威澤爾，但 Lindis Pass 和 Wanaka Tree 在往瓦納卡的路上，晚上開過去再開回來單程約 1.5 小時。建議挪到 D5 移動日順路去。"},
+  {d:"D5", date:"12/29", wk:"二", city:"瓦納卡", c:"var(--lav)", title:"瓦納卡",
+   items:[["二選一","體力派：Roys Peak Track（約 5–6 小時）"],["","輕鬆派：Blue Pools、薰衣草農場、湖邊咖啡廳"]],
+   stay:"Lime Tree Lodge（瓦納卡）", note:"Lime Tree 入住 15:00–18:00，退房 8:00–11:00。"},
+  {d:"D6", date:"12/30", wk:"三", city:"瓦納卡 → 皇后鎮", c:"var(--fire)", title:"前往皇后鎮",
+   items:[["13:00","（庫克冰川爬完）回 Lime Tree 拿行李出發"],["","箭鎮 Arrowtown"],["晚上","Skyline Gondola 天際線纜車"]],
+   stay:"LyLo Queenstown"},
+  {d:"D7", date:"12/31", wk:"四", city:"皇后鎮", c:"var(--fire)", title:"跳傘＋跨年 🎆",
+   items:[["09:00","跳傘"],["白天","市區活動"],["24:00","湖邊跨年煙火"]],
+   stay:"LyLo Queenstown",
+   note:"跳傘很常因天氣延期。只剩 1/1 可以補跳，建議跟業者確認改期規則。跨年晚餐建議先訂位。",
+   warn:"試算表分頁叫「瓦納卡-跳傘」，但行程寫在皇后鎮，請確認集合地點。"},
+  {d:"D8", date:"1/1", wk:"五", city:"皇后鎮", c:"var(--fire)", title:"新年第一天",
+   items:[["09:00","皇后鎮機場寄放行李（Zone C 置物櫃）"],["09:45","卡瓦勞大橋 Kawarau Bridge（1880 年吊橋）"],["11:00","箭鎮 Arrowtown・華人聚落遺址＋午餐"],["14:00","皇冠峰 Coronet Peak 觀景"],["之後","（試算表後段文字被截斷，請回表格補）"]],
+   stay:"南方笑聲背包客旅館（4 Isle Street）",
+   note:"1/1、1/2 都是紐西蘭國定假日，很多餐廳會加收約 15% 假日服務費，部分店家休息。"},
+  {d:"D9", date:"1/2", wk:"六", city:"皇后鎮 → 台北", c:"var(--sky-deep)", title:"回家",
+   items:[["清晨","還車（7:00 起飛，建議 5:45 前到機場）"],["07:00","皇后鎮 ZQN → 奧克蘭（NZ638）"],["10:10","奧克蘭 → 香港（NZ081）"],["17:35","香港 → 桃園（CI916）"],["19:20","抵達桃園 T1"]],
+   meals:"午、晚 飛機餐", stay:"快樂的家 🏠",
+   warn:"奧克蘭國內線轉國際線只有 80 分鐘、要換航廈；香港轉機 75 分鐘、換航空公司。請確認三段是同一張票、行李直掛到桃園。"}
+];
+
+const FLIGHTS = {
+  out:[
+    {code:"CX489", air:"國泰航空", from:"TPE", ft:"10:45", fn:"桃園 T1", to:"HKG", tt:"13:00", tn:"香港 T1", dur:"2h15m", seat:"61A / 61B"},
+    {lay:"香港轉機 7 小時 40 分"},
+    {code:"CX119", air:"國泰航空", from:"HKG", ft:"20:40", fn:"香港 T1", to:"CHC", tt:"12:50 +1", tn:"基督城", dur:"12h10m"}
+  ],
+  back:[
+    {code:"NZ638", air:"紐西蘭航空", from:"ZQN", ft:"07:00", fn:"皇后鎮", to:"AKL", tt:"08:50", tn:"奧克蘭 國內線", dur:"1h50m"},
+    {lay:"⚠️ 奧克蘭轉機 1 小時 20 分（國內 → 國際，要換航廈）", warn:true},
+    {code:"NZ081", air:"紐西蘭航空", from:"AKL", ft:"10:10", fn:"奧克蘭 國際線", to:"HKG", tt:"16:20", tn:"香港 T1", dur:"11h10m"},
+    {lay:"⚠️ 香港轉機 1 小時 15 分（換華航）", warn:true},
+    {code:"CI916", air:"中華航空", from:"HKG", ft:"17:35", fn:"香港 T1", to:"TPE", tt:"19:20", tn:"桃園 T1", dur:"1h45m"}
+  ]
+};
+
+const STAYS = [
+  {n:"D1", date:"12/25（五）1 晚", city:"基督城", name:"Novotel Christchurch Airport", addr:"Novotel Christchurch Airport", price:5892, pay:"12/21", who:"p1", ci:"14:00", co:"11:00", cancel:"可取消"},
+  {n:"D2", date:"12/26（六）1 晚", city:"特卡波湖", name:"Jo's Place ⚠️ / Peppers Bluewater？", addr:"Jo's Place Lake Tekapo", price:8140, pay:"12/26", who:"p1", ci:"15:00", co:"10:00", cancel:"可取消", warn:"行程表寫 Jo's Place（預估 8,360），費用表扣款的是 Peppers Bluewater Resort（8,140）。"},
+  {n:"D3", date:"12/27（日）1 晚", city:"特威澤爾", name:"The Lakes Motel", addr:"10 Mackenzie Drive, Twizel 7901", price:11426, pay:"12/12", who:"p2", ci:"14:00–19:00", co:"—", cancel:""},
+  {n:"D4", date:"12/28（一）1 晚", city:"特威澤爾", name:"Guesthouse B", addr:"20 Ostler Road, Twizel 7999", price:8573, pay:"12/4", who:"p2", ci:"—", co:"8:00–10:00", cancel:"可取消"},
+  {n:"D5", date:"12/29（二）1 晚", city:"瓦納卡", name:"Lime Tree Lodge", addr:"672 Ballantyne Road, Wanaka 9382", price:7746, pay:"11/28", who:"p2", ci:"15:00–18:00", co:"8:00–11:00", cancel:"可取消", warn:"付款日：費用明細寫 11/28，費用粗估寫 12/4。以 11/28 準備。"},
+  {n:"D6–7", date:"12/30–12/31 2 晚", city:"皇后鎮", name:"LyLo Queenstown", addr:"47 Camp Street, Queenstown 9300", price:18691, pay:"12/27", who:"p1", ci:"15:00", co:"—", cancel:"可取消"},
+  {n:"D8", date:"1/1（五）1 晚", city:"皇后鎮", name:"南方笑聲背包客旅館", addr:"4 Isle Street, Queenstown 9300", price:1549, pay:"12/27", who:"p2", ci:"15:00–17:00", co:"7:30–10:00", cancel:"", warn:"隔天 7:00 的飛機，5 點多就要出門，比退房時間早，先問好鑰匙怎麼還。"}
+];
+
+const CATS = [["交通",57616,"var(--sky-deep)"],["娛樂",37788,"var(--fire)"],["住宿",30964,"var(--rose)"],["餐飲",10500,"var(--sun)"],["其他",6700,"var(--lav)"],["購物",5000,"var(--meadow)"]];
+
+const PAYS = [
+  ["2026-11-28","D5 Lime Tree Lodge 扣款","NT$7,746","p2"],
+  ["2026-12-04","D4 Guesthouse B 扣款","NT$8,573","p2"],
+  ["2026-12-12","D3 The Lakes Motel 扣款","NT$11,426","p2"],
+  ["2026-12-21","D1 Novotel 扣款","NT$5,892","p1"],
+  ["2026-12-23","觀星 扣款","NT$2,628","p1"],
+  ["2026-12-25","租車免費取消／改期截止","","x"],
+  ["2026-12-26","D2 特卡波住宿 扣款","NT$8,140","p1"],
+  ["2026-12-27","D6–7 LyLo 扣款","NT$18,691","p1"],
+  ["2026-12-27","D8 南方笑聲 扣款","NT$1,549","p2"],
+  ["2026-12-27","跳傘免費取消截止","","x"],
+  ["2026-12-29","冰川健行＋直升機 免費取消截止","","x"]
+];
+
+const ISSUES = [
+  {lvl:"high", t:"租車從 12/27 開始，但 12/26 就要開車去特卡波", p:"行程表 D2 寫「09:00 租車」，租車名稱與費用表都是 12/27–1/2。照現在的訂單，12/26 沒有車可以離開基督城。", fix:"12/25 前可免費改，請 autoUnion 改成 12/26 取車（8 天），順便確認：皇后鎮機場還車、甲地乙地費、清晨無人時怎麼還車。"},
+  {lvl:"high", t:"回程轉機時間很緊", p:"奧克蘭國內線 08:50 到、國際線 10:10 飛，只有 80 分鐘，而且要換航廈、重新過安檢出境；香港 16:20 到、華航 17:35 飛，只有 75 分鐘還換航空公司。試算表上回程有兩組訂位代號。", fix:"打給紐航或訂票平台確認三段是同一張票、行李掛到桃園、登機證一次拿齊。如果是分開買的票，這個銜接很容易斷。"},
+  {lvl:"high", t:"12/25 聖誕節到達，很多地方沒開", p:"紐西蘭聖誕節大部分商店、超市與餐廳休息。南極中心有訂票平台標示聖誕節休館（也有資料寫有開），門票也還沒買，D1 午餐還是問號。", fix:"先上南極中心官網確認 12/25 有沒有開；如果沒開，D1 改在飯店休息、或把南極中心挪到 12/26 早上取車前。12/25 的吃的在香港轉機時先買好。"},
+  {lvl:"mid", t:"冰川健行到底是哪一天？", p:"D3（12/27）寫「冰川健行 12:45（KKday）」，D6（12/30）又寫「13:00 庫克冰川爬完回 Lime Tree 拿行李」。KKday 免費取消期限是 12/29，看起來比較像 12/30 以後的行程。", fix:"打開 KKday 憑證確認日期與集合地點。如果是從庫克山出發，只能放在 D3 或 D4（住特威澤爾的兩天）。"},
+  {lvl:"mid", t:"D2 住哪間飯店兩邊寫不一樣", p:"行程簡表與住宿預估寫 Jo's Place，費用明細與粗估付的是 Peppers Bluewater Resort。", fix:"看訂房確認信，留一間就好，另一間如果真的有訂要記得取消。"},
+  {lvl:"mid", t:"觀星標成 D3，但特卡波只住 D2", p:"費用明細寫「D3 觀星」（NZD 145.86），可是 12/27 已經住特威澤爾，特卡波只有 12/26 晚上。", fix:"確認觀星訂的日期與地點。如果是 12/27，要從特威澤爾開 40 分鐘夜路去特卡波再開回來。"},
+  {lvl:"mid", t:"D4 晚上去 Wanaka Tree 再開回特威澤爾", p:"Lindis Pass 和 Wanaka Tree 都在往瓦納卡的路上，住特威澤爾還晚上開去，來回約 3 小時山路。", fix:"D4 留在庫克山／普卡基湖一帶（如果冰川在 D3，D4 可以走 Hooker Valley 或 Tasman Glacier 觀景）。D5 往瓦納卡時順路走 Lindis Pass，傍晚看 Wanaka Tree（夏天約 21:30 才日落）。"},
+  {lvl:"mid", t:"跳傘只有一天備案", p:"跳傘排在 12/31 早上，天氣不好就延期，之後只剩 1/1。試算表分頁叫「瓦納卡-跳傘」，行程卻在皇后鎮。", fix:"確認是瓦納卡還是皇后鎮的跳傘。如果是瓦納卡，改到 D5（12/29）早上更順，也多出兩天備案。"},
+  {lvl:"low", t:"「行程」分頁是舊版", p:"「行程」分頁寫 12/25 15:30 起飛、12/26 17:20 到基督城、搭計程車，跟現在的航班完全不同。", fix:"刪掉或改名成「舊版」，免得出發前看錯。"},
+  {lvl:"low", t:"餐飲預算偏低", p:"兩人吃飯預估 NT$21,000，10 天平均一人一天約 NZD 57，不太夠。", fix:"抓到兩人 NT$40,000 左右比較安全，多去超市（PAK'nSAVE、Woolworths、New World）買早餐和零食。"},
+  {lvl:"low", t:"D8 機場寄放行李可能多餘", p:"1/1 還有車，行李放後車廂就好；但紐西蘭景點停車場偶有車窗被敲，行李不要放在看得到的地方。", fix:"如果 1/1 不還車，可以不寄放，省下 NT$800。"}
+];
+
+const TODOS = [
+  ["nzeta","申請 NZeTA＋觀光稅 IVL（兩人都要）","官方 App 約 NZD 117／人，網頁版較貴，建議出發前 72 小時以上辦好"],
+  ["idp","辦國際駕照（監理站）","開車要帶國際駕照＋台灣駕照正本"],
+  ["insure","買旅平險／不便險","預估 NT$4,000 還沒買。跳傘、直升機請確認有沒有在保障內"],
+  ["esim","買 eSIM","試算表有 OK SIM 連結，還沒下單"],
+  ["car","租車改成 12/26 取車","12/25 前免費改"],
+  ["conn","確認回程三段同一張票、行李直掛","奧克蘭 80 分鐘、香港 75 分鐘"],
+  ["glacier","確認冰川健行日期與集合點","KKday 憑證"],
+  ["d2hotel","確認 D2 住 Jo's Place 還是 Peppers","取消多訂的那間"],
+  ["star","確認觀星日期","費用表寫 D3"],
+  ["antarctic","買南極中心門票（先確認 12/25 有開）","預估 NT$2,800"],
+  ["skyphoto","決定跳傘要不要買拍照","NZD 209–379／人"],
+  ["nye","訂跨年夜晚餐","皇后鎮跨年人很多"],
+  ["nztd","出發前填 NZ Traveller Declaration（入境申報）","官網或 App 填寫"],
+  ["clean","登山鞋、睡袋洗乾淨","紐西蘭生物安全檢查很嚴，鞋底有泥土會被攔"],
+  ["food","不要帶肉類、水果、蛋入境","有帶任何食物一律申報"],
+  ["oldsheet","把試算表「行程」舊版分頁刪掉或改名",""]
+];
+
+const PACK = [
+  ["p-plug","轉接頭（Type I 八字形插頭，230V）",""],
+  ["p-warm","保暖外套＋防風防水外套","夏天但山上早晚很冷，冰川與跳傘更冷"],
+  ["p-sun","防曬乳、太陽眼鏡、帽子","紐西蘭紫外線非常強"],
+  ["p-shoe","好走的登山鞋（洗乾淨）","Hooker Valley、Roys Peak"],
+  ["p-swim","泳衣","特卡波溫泉"],
+  ["p-bag","環保購物袋","超市袋子要付費"],
+  ["p-car","車用手機架、充電線","導航靠手機"],
+  ["p-doc","護照、駕照、國際駕照、信用卡",""],
+  ["p-snack","12/25 的備用食物","聖誕節很多店休息"]
+];
+
+/* ---------- render ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = n => "NT$" + n.toLocaleString("en-US");
+const WHO = {p1:"小菜", p2:"ㄚ芸", p3:"Both"};
+
+$("#home-days").innerHTML = DAYS.map(d => `<tr><td>${d.d}</td><td style="white-space:nowrap">${d.date}（${d.wk}）</td><td style="white-space:nowrap">${esc(d.city)}</td><td>${esc(d.title)}${d.warn?' <span title="有待確認事項">⚠️</span>':''}</td></tr>`).join("");
+
+$("#day-nav").innerHTML = DAYS.map(d => `<a href="#days" data-jump="day-${d.d}"><b>${d.d}</b>${d.date}</a>`).join("");
+$("#day-list").innerHTML = DAYS.map(d => `
+  <article class="card day" id="day-${d.d}" style="--c:${d.c}">
+    <div class="day-top"><span class="day-no">${d.d}</span><h3>${esc(d.title)}</h3><span class="date">${d.date}（${d.wk}）・${esc(d.city)}</span></div>
+    <ul class="tl">${d.items.map(([t,x]) => `<li><span class="t">${esc(t)}</span>${esc(x)}</li>`).join("")}</ul>
+    ${d.note ? `<div class="note blue">💡 ${esc(d.note)}</div>` : ""}
+    ${d.warn ? `<div class="note">⚠️ ${esc(d.warn)}</div>` : ""}
+    <div class="day-foot"><span>🛏️ ${esc(d.stay)}</span>${d.meals?`<span>🍽️ ${esc(d.meals)}</span>`:""}</div>
+  </article>`).join("");
+document.querySelectorAll("[data-jump]").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({behavior:"smooth", block:"start"});
+}));
+
+const flightHTML = list => list.map(f => f.lay
+  ? `<p class="layover">${f.warn?'<span class="sticker red">注意</span>':'<span class="sticker blue">轉機</span>'}${esc(f.lay)}</p>`
+  : `<div class="card" style="--c:var(--lake)">
+      <div class="flight">
+        <div><div class="code">${f.from}</div><div>${f.ft}</div><div class="tm">${esc(f.fn)}</div></div>
+        <div class="mid">${f.dur}</div>
+        <div><div class="code">${f.to}</div><div>${f.tt}</div><div class="tm">${esc(f.tn)}</div></div>
+      </div>
+      <div class="fl-meta"><span class="chip">${f.code}</span><span>${esc(f.air)}</span>${f.seat?`<span>座位 ${f.seat}</span>`:""}</div>
+    </div>`).join("");
+$("#fl-out").innerHTML = flightHTML(FLIGHTS.out);
+$("#fl-back").innerHTML = flightHTML(FLIGHTS.back);
+
+$("#stay-list").innerHTML = STAYS.map(s => `
+  <article class="card stay" style="--c:${s.warn?'var(--fire)':'var(--rose)'}">
+    <h3><span>${s.n}・${esc(s.name)}</span><span class="price">${fmt(s.price)}</span></h3>
+    <dl class="kv">
+      <dt>日期</dt><dd>${esc(s.date)}・${esc(s.city)}</dd>
+      <dt>地址</dt><dd><a href="https://maps.google.com/?q=${encodeURIComponent(s.addr)}" target="_blank" rel="noopener">${esc(s.addr)}</a></dd>
+      <dt>入住/退房</dt><dd>${esc(s.ci)} ／ ${esc(s.co)}</dd>
+      <dt>付款</dt><dd>${s.pay} <span class="chip ${s.who}">${WHO[s.who]}</span> ${s.cancel?`<span class="sticker green">${s.cancel}</span>`:""}</dd>
+    </dl>
+    ${s.warn?`<div class="note">⚠️ ${esc(s.warn)}</div>`:""}
+  </article>`).join("");
+
+const maxCat = Math.max(...CATS.map(c => c[1]));
+$("#cat-bars").innerHTML = CATS.map(([n,v,c]) => `<div class="bar" style="--c:${c}"><span>${n}</span><div class="track"><div class="fill" style="width:${(v/maxCat*100).toFixed(1)}%"></div></div><span>${fmt(v)}</span></div>`).join("");
+
+const today = new Date(); today.setHours(0,0,0,0);
+$("#pay-list").innerHTML = PAYS.map(([d,t,a,w]) => {
+  const dt = new Date(d + "T00:00:00"); const diff = (dt - today) / 864e5;
+  const cls = diff < 0 ? "past" : (diff <= 14 ? "soon" : "");
+  const [, m, dd] = d.split("-");
+  return `<li class="${cls}"><span class="d">${+m}/${+dd}</span><span>${esc(t)} ${w!=="x"?`<span class="chip ${w}">${WHO[w]}</span>`:""}</span><span>${a}</span></li>`;
+}).join("");
+
+const lvlName = {high:"先處理", mid:"要確認", low:"建議"};
+const lvlColor = {high:"var(--fire)", mid:"#e9a300", low:"var(--lake)"};
+const issueHTML = i => `<div class="issue" style="--c:${lvlColor[i.lvl]}"><h3><span class="lvl ${i.lvl==='high'?'':i.lvl}">${lvlName[i.lvl]}</span>${esc(i.t)}</h3><p>${esc(i.p)}</p><p class="fix">${esc(i.fix)}</p></div>`;
+$("#issue-list").innerHTML = ISSUES.map(issueHTML).join("");
+$("#home-top-issues").innerHTML = ISSUES.filter(i => i.lvl === "high").map(issueHTML).join("");
+
+/* checklists with localStorage */
+const KEY = "nz2026-checks";
+let checks = {};
+try { checks = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(checks)); } catch (e) {} };
+const listHTML = arr => arr.map(([id,t,s]) => `<li><input type="checkbox" id="c-${id}" data-id="${id}" ${checks[id]?"checked":""}><label for="c-${id}">${esc(t)}${s?`<span class="sub">${esc(s)}</span>`:""}</label></li>`).join("");
+$("#todo-list").innerHTML = listHTML(TODOS);
+$("#pack-list").innerHTML = listHTML(PACK);
+const updateBar = () => { const done = TODOS.filter(([id]) => checks[id]).length; $("#todo-bar").style.width = (done / TODOS.length * 100) + "%"; };
+document.querySelectorAll(".todo input").forEach(cb => cb.addEventListener("change", () => { checks[cb.dataset.id] = cb.checked; save(); updateBar(); }));
+updateBar();
+
+/* countdown */
+(function(){
+  const dep = new Date("2026-12-24T10:45:00+08:00"), back = new Date("2027-01-02T19:20:00+08:00"), now = new Date();
+  const el = $("#countdown");
+  if (now < dep) el.innerHTML = `距離出發還有<b>${Math.ceil((dep - now) / 864e5)}</b>天`;
+  else if (now < back) el.innerHTML = `旅行中 🚗 第<b>${Math.floor((now - dep) / 864e5) + 1}</b>天`;
+  else el.innerHTML = `平安回家 🏠`;
+})();
+
+/* hash routing */
+const VIEWS = ["home","days","go","stay","money","todo"];
+function route(){
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+  VIEWS.forEach(n => document.getElementById("view-" + n).classList.toggle("is-active", n === v));
+  document.querySelectorAll(".tab").forEach(t => { if (t.getAttribute("href") === "#" + v) t.setAttribute("aria-current","page"); else t.removeAttribute("aria-current"); });
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
