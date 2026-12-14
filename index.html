@@ -319,6 +319,10 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
     <nav class="day-nav" id="day-nav" aria-label="跳到某一天"></nav>
     <div id="day-list"></div>
   </section>
+  <section class="section" id="eats">
+    <div class="section-head"><h2>吃什麼</h2><p>依城鎮排，每站 2–5 間，含素食選擇。營業時間是 12/14 查的，節日可能變動，出發前再看一下。點 📍 開地圖。</p></div>
+    <div id="eat-list"></div>
+  </section>
 </div>
 
 <!-- ========== 交通 ========== -->
@@ -458,7 +462,7 @@ const DAYS = [
    warn:"12/25 聖誕節，紐西蘭大部分商店、超市、餐廳休息。午晚餐先想好：飯店餐廳（建議先訂位）或自備。南極中心沒開的話，改到 12/26 早上取車前去。"},
   {d:"D2", iso:"2026-12-26", date:"12/26", wk:"六", city:"基督城 → 特卡波湖", c:"var(--lake)", title:"蒂卡普湖與星空",
    drive:"基督城 → 特卡波湖 約 3 小時",
-   items:[["09:00","取車","264 Russley Road, Avonhead, Christchurch","chk","租車日期要對憑證；12/26 是國定假日，確認營業時間"],["出發前","超市採買水、零食、早餐",null,"add","特卡波只有小超市，東西少又貴，在基督城先買"],["途中","Fairlie Bakehouse（人氣派店）","Fairlie Bakehouse"],["下午","好牧羊人教堂","Church of the Good Shepherd Lake Tekapo"],["傍晚","Tekapo Springs 溫泉","Tekapo Springs"],["22:45","星空觀測（自行前往）",null,"chk","夏天約 21:30 才日落，23:00 後天才夠黑。訂單日期要確認"]],
+   items:[["09:00","取車","264 Russley Road, Avonhead, Christchurch","chk","租車日期要對憑證；12/26 是國定假日，確認營業時間"],["出發前","超市採買水、零食、早餐",null,"add","特卡波只有小超市，東西少又貴，在基督城先買"],["途中","Fairlie Bakehouse（人氣派店）","Fairlie Bakehouse","chk","官網寫 12/25、12/26 公休。午餐改 Geraldine 的 Barker's，或到特卡波再吃（見「吃什麼」）"],["下午","好牧羊人教堂","Church of the Good Shepherd Lake Tekapo"],["傍晚","Tekapo Springs 溫泉","Tekapo Springs"],["22:45","星空觀測（自行前往）",null,"chk","夏天約 21:30 才日落，23:00 後天才夠黑。訂單日期要確認"]],
    stay:"Jo's Place 或 Peppers Bluewater（待確認）・入住 15:00",
    warn:"住哪間兩邊寫的不一樣：行程表寫 Jo's Place，刷卡的是 Peppers Bluewater Resort。費用表的觀星標成「D3 觀星」，但只有今晚住特卡波。"},
   {d:"D3", iso:"2026-12-27", date:"12/27", wk:"日", city:"特卡波湖 → 庫克山 → 特威澤爾", c:"var(--meadow)", title:"庫克山・冰川健行",
@@ -536,6 +540,49 @@ const PAYS = [
   ["2026-12-27","D8 南方笑聲 扣款","NT$1,549","p2"],
   ["2026-12-27","跳傘免費取消截止","","x"],
   ["2026-12-29","冰川健行＋直升機 免費取消截止","","x"]
+];
+
+const EATS = [
+  {town:"香港轉機", when:"12/24", c:"var(--sky-deep)", items:[
+    ["晚","香港機場吃晚餐",null,null,"順便買密封零食當 12/25 備案；入境紐西蘭要申報，豬肉製品不能帶"]]},
+  {town:"基督城", when:"12/25 聖誕節", c:"var(--rose)", note:"聖誕節超市全部不開，能吃的地方很少。", items:[
+    ["午","機場 Level 1 美食區（Hikari、Mama's Kitchen、The Sushi Platter）","Christchurch Airport",null,"官網沒寫聖誕節營業時間"],
+    ["晚","Novotel 飯店餐廳 Food Exchange","Novotel Christchurch Airport","chk","聖誕午餐自助已客滿；晚餐先寫信問飯店有沒有開、能不能訂位"]]},
+  {town:"往特卡波・特卡波湖", when:"12/26", c:"var(--lake)", items:[
+    ["午","Barker's（Geraldine）","Barker's Geraldine",null,"Fairlie 派店公休時的替代；平日 8:30–16:30，假日有沒有開沒查到"],
+    ["午","Greedy Cow","Greedy Cow Lake Tekapo"],
+    ["晚","Kohan 日式","Kohan Restaurant Lake Tekapo",null,"鮭魚、便當，有素食便當，常客滿"],
+    ["晚","Ramen Tekapo","Ramen Tekapo",null,"拉麵、泰式，可做全素，要訂位"],
+    ["晚","Blue Lake Eatery","Blue Lake Eatery Lake Tekapo",null,"羊膝、鮭魚，建議訂位"]]},
+  {town:"普卡基湖・庫克山村", when:"冰川、Hooker Valley 那幾天", c:"var(--meadow)", items:[
+    ["順路","Mt Cook Alpine Salmon 小店","Mt Cook Alpine Salmon Shop",null,"買鮭魚；有沒有生魚片現場問"],
+    ["午","Old Mountaineers Café","The Old Mountaineers Cafe Mount Cook",null,"主餐 NZD 20–32，有素食"],
+    ["午","Sir Edmund Hillary Café","Sir Edmund Hillary Cafe Mount Cook"]]},
+  {town:"特威澤爾", when:"12/27–12/28", c:"var(--meadow)", items:[
+    ["晚","Poppies","Poppies Cafe Twizel",null,"麵包、義大利麵自己做，素食多"],
+    ["晚","High Country Salmon 水上咖啡館","High Country Salmon Twizel",null,"鮭魚生魚片，晚餐要訂位"],
+    ["晚","Ministry of Works","Ministry of Works Twizel",null,"有全素漢堡和豆腐碗"]]},
+  {town:"瓦納卡", when:"12/29", c:"var(--sun)", items:[
+    ["午","Big Fig","Big Fig Wanaka",null,"中東風，素食多"],
+    ["午","Red Star 漢堡","Red Star Burgers Wanaka",null,"NZD 15 起"],
+    ["晚","Francesca's 窯烤披薩","Francesca's Italian Kitchen Wanaka",null,"要訂位"],
+    ["晚","Bombay Palace 印度菜","Bombay Palace Wanaka",null,"素咖哩多"],
+    ["晚","Lake View 中菜館","Lake View Chinese Restaurant Wanaka"]]},
+  {town:"皇冠山路線", when:"12/30 往皇后鎮", c:"var(--sun)", items:[
+    ["午","Cardrona Hotel 老酒館","Cardrona Hotel",null,"點酒吧菜單不用訂位；有羊肉漢堡，也有全素 Green Goddess Bowl"]]},
+  {town:"皇后鎮", when:"12/30–1/1", c:"var(--fire)", note:"12/31 晚餐建議訂位，或 17:30 前吃完。午夜在 Earnslaw Park 放煙火；12/25–1/6 市區戶外禁止喝酒。1/1、1/2 國定假日很多店加收約 15%。", items:[
+    ["晚","Skyline Stratosfare 自助餐","Skyline Queenstown",null,"每人 NZD 142–182，一定要先訂；一晚約等於兩天餐費"],
+    ["隨時","Fergburger","Fergburger Queenstown",null,"跨年夜曾排一小時，先打電話點餐再去拿"],
+    ["午","Devil Burger","Devil Burger Queenstown",null,"素食 Poison Ivy（茄子＋哈羅米起司）"],
+    ["午","Tanoshi 拉麵","Tanoshi Queenstown"],
+    ["晚","Saigon Kingdom 越南河粉","Saigon Kingdom Queenstown",null,"有全素菜單"],
+    ["晚","@Thai","@Thai Queenstown"]]},
+  {town:"箭鎮", when:"1/1", c:"var(--fire)", items:[
+    ["午","Provisions","Provisions Arrowtown",null,"招牌肉桂黏黏捲，有素食"],
+    ["午","Slow Cuts","Slow Cuts Arrowtown",null,"扁豆起司漢堡"],
+    ["午","Postmasters","Postmasters Arrowtown",null,"全素早午餐"]]},
+  {town:"皇后鎮機場", when:"1/2", c:"var(--sky-deep)", items:[
+    ["早","Airspresso（國內線候機區，過安檢後）","Queenstown Airport",null,"06:00 開門"]]}
 ];
 
 const ISSUES = [
@@ -620,6 +667,7 @@ const dayHTML = d => `
   </article>`;
 $("#day-nav").innerHTML = DAYS.map(d => `<a href="#days" data-jump="day-${d.d}"${d===todayDay?' class="is-today"':""}><b>${d.d}</b>${d.date}</a>`).join("");
 $("#day-list").innerHTML = DAYS.map(dayHTML).join("");
+$("#eat-list").innerHTML = EATS.map(e => `<article class="card" style="--c:${e.c}"><h3>${esc(e.town)} <span class="quiet" style="font-size:var(--fs-s);font-weight:400">${esc(e.when)}</span></h3><ul class="tl">${e.items.map(itemHTML).join("")}</ul>${e.note?`<div class="note">⚠️ ${esc(e.note)}</div>`:""}</article>`).join("");
 document.querySelectorAll("[data-jump]").forEach(a => a.addEventListener("click", e => {
   e.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({behavior:"smooth", block:"start"});
 }));
